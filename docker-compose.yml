@@ -1,0 +1,8 @@
+services:
+  labacha-agent:
+    build: .
+    env_file: .env
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: ["labacha", "run", "--date", "today", "--dry-run"]

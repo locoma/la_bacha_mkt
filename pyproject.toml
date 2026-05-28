@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "la-bacha-agent"
+version = "0.1.0"
+description = "PoC de agente de marketing para Instagram de una heladeria artesanal"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "typer>=0.12.0",
+  "pydantic>=2.7.0",
+  "pydantic-settings>=2.2.0",
+  "python-dotenv>=1.0.1",
+  "requests>=2.32.0",
+  "rich>=13.7.0",
+  "PyYAML>=6.0.1"
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.99.0"]
+dev = ["pytest>=8.2.0", "ruff>=0.5.0"]
+
+[project.scripts]
+labacha = "labacha_agent.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+labacha_agent = ["data/*.yaml", "data/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
